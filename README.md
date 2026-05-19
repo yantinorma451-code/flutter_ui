@@ -17,7 +17,7 @@ Aplikasi ini merupakan replikasi antarmuka WhatsApp yang terdiri dari halaman Da
 - *TextField:* Untuk kolom input pesan pengguna.
 
 ## Screenshot
-![Hasil UI](screenshot/hasil_ui.png)
+![Hasil UI](screnshot/hasil_ui.jpeg)
 
 ## Wireframe
 ![Wireframe](wireframe/wirefrane_foto.jpeg)

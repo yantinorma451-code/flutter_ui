@@ -25,10 +25,30 @@ class ChatRoomPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: Card(
-                    color: Colors.green[100],
+                    color: Color(0xFFDCF8C6),
                     child: Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text("Hai"),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Card(
+                    child: Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text("Salam kenal"),
+                    ),
+                  ),
+                ),
+                Divider(thickness: 2), // Divider percakapan baru
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Card(
+                    color: Color(0xFFDCF8C6),
+                    child: Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text("Oke"),
                     ),
                   ),
                 ),
@@ -39,7 +59,8 @@ class ChatRoomPage extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: Row(
               children: [
-                Expanded(
+                const Icon(Icons.emoji_emotions_outlined),
+                const Expanded(
                   child: TextField(
                     decoration: InputDecoration(
                       hintText: "Ketik Pesan Anda",
@@ -47,7 +68,8 @@ class ChatRoomPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                IconButton(icon: Icon(Icons.send), onPressed: () {}),
+                const Icon(Icons.camera_alt),
+                IconButton(icon: const Icon(Icons.mic), onPressed: () {}),
               ],
             ),
           ),
