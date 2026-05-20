@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+// 1. Import widget custom yang baru saja dibuat
+import '../widgets/chat_bubble.dart';
 
 class ChatRoomPage extends StatelessWidget {
   const ChatRoomPage({super.key});
@@ -6,55 +8,49 @@ class ChatRoomPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Maya"), backgroundColor: Colors.teal),
+      appBar: AppBar(
+        title: const Text("Maya", style: TextStyle(color: Colors.white)),
+        backgroundColor: Colors.teal,
+        iconTheme: const IconThemeData(
+          color: Colors.white,
+        ), // Membuat tombol back panah kiri berwarna putih
+        // TAMBAHAN ICON DI SEBELAH KANAN APPBAR:
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.videocam, color: Colors.white),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(Icons.call, color: Colors.white),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(Icons.more_vert, color: Colors.white),
+            onPressed: () {},
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(
             child: ListView(
               padding: const EdgeInsets.all(10),
               children: const [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text("Halo"),
-                    ),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Card(
-                    color: Color(0xFFDCF8C6),
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text("Hai"),
-                    ),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text("Salam kenal"),
-                    ),
-                  ),
-                ),
-                Divider(thickness: 2), // Divider percakapan baru
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Card(
-                    color: Color(0xFFDCF8C6),
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text("Oke"),
-                    ),
-                  ),
-                ),
+                // 2. Gunakan widget custom secara berulang
+                ChatBubble(text: "Halo", isMe: false),
+                ChatBubble(text: "Hai", isMe: true),
+                ChatBubble(text: "Salam kenal", isMe: false),
+
+                Divider(
+                  thickness: 2,
+                ), // Tetap di page sebagai pemisah pesan baru
+
+                ChatBubble(text: "Oke", isMe: true),
               ],
             ),
           ),
+
+          // Bagian input teks bawah tetap di halaman karena mengontrol aksi halaman ini
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
